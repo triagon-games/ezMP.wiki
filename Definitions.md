@@ -1,27 +1,32 @@
 ### All of the definitions can be found in the `CommonDefinitions.h` file.
 
-## Here is the list of definitions that the user is free to redefine and override within reason.
-
-# General Definitions
-* `__GAME_VER__` is the version of the game `default: 0`
-* `SECURE_PRIME_NUMBER` is the prime number that is used during the key exchange `default: 0` **IT IS ABSOLUTELY MANDATORY TO CHANGE THIS FOR SECURITY REASONS**
-* `ACK_TIMEOUT` is the timeout time in milliseconds of an ACK packet, after which the packet will no longer be resent again `default: 5000`
-* `ACK_RETRY` is the time in milliseconds between packet send tries. A packet that has `isAwaitACK == true` will be resent every `ACK_RETRY` milliseconds `default: 5000`
-* `PUBLIC_STUN_SERVER` is the public stun server that is used to obtain the NAT settings and port translation mode of the client `default: "stun.callwithus.com"`
-
-
 # Packet Specific Definitions
 
 **Packet Types:**
 
-`LATENCY_PACKET: 0`
+| Definition           | Value      |
+|----------------------|------------|
+| LATENCY_PACKET       | 0          |
+| LOGIN_PACKET         | 1          |
+| NETWORK_TABLE_PACKET | 11         |
+| ACK_RESPONSE         | 255        |
+| HANDSHAKE_PACKET     | 100        |
+| HIDDEN_PACKET        | 101        |
+| SERVICE_PACKET       | 102        |
+| UNSPECIFIED_PACKET   | 0b11111111 |
 
-`ACK_RESPONSE: 255`
+**Packet Variables:**
 
-`HANDSHAKE_PACKET: 100`
+| Definition           | Value |
+|----------------------|-------|
+| PACKET_FLOAT         | 1     |
+| PACKET_DOUBLE        | 2     |
+| PACKET_BYTE          | 3     |
+| PACKET_U16           | 4     |
+| PACKET_U32           | 5     |
+| PACKET_U64           | 6     |
+| PACKET_STRING        | 7     |
+| PACKET_VARIABLE_NAME | 200   |
+| PACKET_ENUMERATOR    | 201   |
 
-`HIDDEN_PACKET: 101`
-
-`SERVICE_PACKET: 102`
-
-`UNSPECIFIED_PACKET: 0b11111111`
+`PACKET_VARIABLE_NAME` and `PACKET_ENUMERATOR` are internal definitions and should not be used by the user. They are only used in the NTPacket wrapper for the Packet class.
